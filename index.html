@@ -9,32 +9,37 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <link href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" rel="stylesheet" />
     <style>
       :root {
-        --bg: #f7f4ed;
-        --bg-2: #eeeae1;
-        --paper: #fbf9f4;
-        --ink: #292824;
-        --ink-2: #918b80;
-        --accent: #a88d68;
-        --accent-soft: rgba(168, 141, 104, 0.14);
-        --line: rgba(41, 40, 36, 0.12);
-        --serif: "Cormorant Garamond", "Songti SC", "STSong", Georgia, serif;
-        --sans: "Jost", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        --bg: #f6f1e7;
+        --bg-2: #efe7d7;
+        --paper: #fbf7ee;
+        --ink: #3a2e26;
+        --ink-body: #4a3a2f;
+        --ink-2: #8a7a68;
+        --accent: #9a7b4f;
+        --accent-soft: rgba(154, 123, 79, 0.13);
+        --line: rgba(58, 46, 38, 0.15);
+        --serif: "Cormorant Garamond", "Lora", Georgia, serif;
+        --title: "Cormorant Garamond", "Zhuque Fangsong", "朱雀仿宋", "LXGW WenKai", "Noto Serif SC", "Songti SC", "STSong", serif;
+        --body-serif: "Lora", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+        --sans: "Manrope", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #171310;
-          --bg-2: #201a16;
-          --paper: #1e1915;
-          --ink: #ece5d8;
-          --ink-2: #a79c8c;
-          --accent: #c2a878;
-          --accent-soft: rgba(194, 168, 120, 0.16);
-          --line: rgba(236, 229, 216, 0.14);
+          --bg: #1a140f;
+          --bg-2: #251c14;
+          --paper: #211a13;
+          --ink: #eadfcd;
+          --ink-body: #ded0ba;
+          --ink-2: #ab9c86;
+          --accent: #c8ab7d;
+          --accent-soft: rgba(200, 171, 125, 0.16);
+          --line: rgba(234, 223, 205, 0.15);
         }
       }
       * { box-sizing: border-box; }
@@ -44,8 +49,12 @@
         background: var(--bg);
         color: var(--ink);
         font-family: var(--sans);
-        font-weight: 300;
+        font-weight: 400;
         line-height: 1.6;
+      }
+      body::before {
+        content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.45;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
       }
       button, [role="button"], select, summary,
       input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
@@ -97,8 +106,11 @@
         display: flex; justify-content: space-between; align-items: center;
         padding: 26px 0 8px;
       }
-      .topbar .date {
-        font-size: 12px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink-2);
+      .brandmark { display: flex; align-items: center; gap: 9px; color: var(--accent); }
+      .brandmark svg { width: 19px; height: 19px; }
+      .brandmark .bm-en {
+        font-family: var(--serif); font-size: 19px; font-weight: 600;
+        letter-spacing: 0.06em; color: var(--ink);
       }
       .avatar {
         width: 38px; height: 38px; border-radius: 50%;
@@ -109,15 +121,39 @@
       }
 
       /* ---------- Journal home ---------- */
-      .hero { padding: 38px 0 8px; }
+      .hero { padding: 34px 0 8px; position: relative; }
+      .hero-date {
+        display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+        font-family: var(--sans); font-weight: 600; font-size: 14px;
+        letter-spacing: 0.24em; color: var(--accent);
+      }
+      .hero-date .hero-dow {
+        font-family: var(--title); font-weight: 400; font-size: 19px;
+        letter-spacing: 0.14em; color: var(--ink);
+      }
       .hero h1 {
         font-family: var(--serif); font-weight: 500;
-        font-size: clamp(52px, 13vw, 76px); line-height: 1.02; margin: 0;
+        font-size: clamp(52px, 13vw, 76px); line-height: 1.02; margin: 14px 0 0;
       }
       .hero .daily {
-        font-family: var(--serif); font-style: italic; font-size: 20px;
-        color: var(--ink-2); margin: 16px 0 0;
+        font-family: var(--body-serif); font-size: 18px; line-height: 1.8;
+        color: var(--ink-body); margin: 16px 0 0;
       }
+      .stamp {
+        position: absolute; top: 22px; right: 2px; width: 76px; height: 76px;
+        border: 1.5px solid var(--accent); border-radius: 50%;
+        display: flex; align-items: center; justify-content: center; text-align: center;
+        transform: rotate(-9deg); opacity: 0.75; pointer-events: none;
+      }
+      .stamp::after {
+        content: ""; position: absolute; inset: 4px;
+        border: 1px solid var(--accent); border-radius: 50%;
+      }
+      .stamp span {
+        font-family: var(--serif); font-size: 10.5px; line-height: 1.45;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
+      }
+      @media (max-width: 480px) { .stamp { width: 62px; height: 62px; top: 14px; } }
       .hero .rule { width: 44px; height: 1px; background: var(--accent); margin: 30px 0 0; }
       .write-btn {
         margin-top: 30px; display: inline-flex; align-items: center; gap: 10px;
@@ -133,36 +169,45 @@
       .search-row input {
         width: 100%; background: transparent; border: none;
         border-bottom: 1px solid var(--line); padding: 8px 2px;
-        font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--ink);
+        font-family: var(--body-serif); font-size: 17px; color: var(--ink);
         outline: none;
       }
       .search-row input::placeholder { color: var(--ink-2); }
       .search-row input:focus { border-bottom-color: var(--accent); }
 
       .section-label {
+        font-family: var(--sans); font-weight: 600;
         font-size: 11px; letter-spacing: 0.34em; text-transform: uppercase;
         color: var(--ink-2); margin: 44px 0 4px;
       }
 
-      .entry { padding: 30px 0 34px; border-bottom: 1px solid var(--line); cursor: pointer; }
+      .entry { padding: 34px 0 38px; border-bottom: 1px solid var(--line); cursor: pointer; }
       .entry:last-child { border-bottom: none; }
       .entry .e-date {
-        font-family: var(--serif); font-size: 15px; letter-spacing: 0.14em;
-        text-transform: uppercase; color: var(--accent);
+        font-family: var(--sans); font-weight: 600; font-size: 12px; letter-spacing: 0.22em;
+        color: var(--accent);
         display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
       }
-      .entry .e-date .dow { color: var(--ink-2); font-size: 13px; letter-spacing: 0.08em; }
-      .entry h2 {
-        font-family: var(--serif); font-weight: 500; font-size: 30px;
-        line-height: 1.2; margin: 10px 0 8px;
+      .entry .e-date .dow {
+        font-family: var(--title); font-weight: 400; color: var(--ink-2);
+        font-size: 14px; letter-spacing: 0.1em;
       }
-      .entry p { margin: 0; color: var(--ink-2); font-size: 16px; max-width: 56ch; }
+      .entry h2 {
+        font-family: var(--title); font-weight: 400; font-size: 32px;
+        line-height: 1.25; margin: 10px 0 8px;
+      }
+      .entry p {
+        margin: 0; color: var(--ink-body); font-size: 16.5px; max-width: 56ch;
+        font-family: var(--body-serif); line-height: 1.8;
+      }
       .entry img.cover {
-        width: 100%; height: auto; display: block; margin: 18px 0 4px;
-        border-radius: 4px;
+        width: 100%; height: auto; display: block; margin: 20px 0 6px;
+        border-radius: 2px; border: 1px solid var(--line);
+        background: var(--paper); padding: 10px;
       }
       .entry .meta {
         margin-top: 14px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap;
+        font-family: var(--sans);
         font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-2);
       }
       .ai-badge {
@@ -170,7 +215,7 @@
         padding: 2px 9px; border-radius: 999px; font-size: 10px; letter-spacing: 0.2em;
       }
       .empty-note {
-        font-family: var(--serif); font-style: italic; font-size: 19px;
+        font-family: var(--body-serif); font-size: 17px; line-height: 1.8;
         color: var(--ink-2); padding: 34px 0;
       }
 
@@ -181,23 +226,38 @@
         display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
       }
       .read-head { padding: 20px 0 0; }
-      .read-head .e-date {
-        font-family: var(--serif); letter-spacing: 0.14em; text-transform: uppercase;
-        color: var(--accent); font-size: 15px;
+      .folio-head {
+        display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+        border-bottom: 1px solid var(--line); padding-bottom: 10px;
+        font-family: var(--sans); font-size: 11px; font-weight: 600;
+        letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-2);
       }
+      .folio-head .fh-brand { font-family: var(--serif); font-size: 14px; letter-spacing: 0.1em; text-transform: none; }
+      .folio-head #read-date { color: var(--accent); white-space: nowrap; }
       .read-head h1 {
-        font-family: var(--serif); font-weight: 500; font-size: clamp(36px, 9vw, 50px);
-        line-height: 1.12; margin: 14px 0 10px;
+        font-family: var(--title); font-weight: 400; font-size: clamp(36px, 9vw, 50px);
+        line-height: 1.18; margin: 22px 0 12px;
       }
-      .read-body { font-family: var(--serif); font-size: 21px; line-height: 1.75; padding: 14px 0 8px; }
+      .read-body {
+        font-family: var(--body-serif); font-size: 19.5px; line-height: 1.9;
+        color: var(--ink-body); padding: 16px 0 8px;
+      }
       .read-body p { margin: 0 0 1.1em; }
-      .read-body h3 { font-size: 26px; font-weight: 600; margin: 1.2em 0 0.5em; }
+      .read-body h3 { font-family: var(--title); font-size: 25px; font-weight: 400; margin: 1.2em 0 0.5em; color: var(--ink); }
       .read-body ul { margin: 0 0 1.1em; padding-left: 1.2em; }
       .read-body blockquote {
         margin: 0 0 1.1em; padding-left: 18px; border-left: 1px solid var(--accent);
-        font-style: italic; color: var(--ink-2);
+        color: var(--ink-2);
       }
-      .read-body img { width: 100%; height: auto; border-radius: 4px; margin: 6px 0 18px; }
+      .read-body img {
+        width: 100%; height: auto; border-radius: 2px; margin: 6px 0 20px;
+        border: 1px solid var(--line); background: var(--paper); padding: 10px;
+      }
+      .folio {
+        text-align: center; font-family: var(--serif); font-style: italic;
+        font-size: 15px; letter-spacing: 0.22em; color: var(--ink-2);
+        margin: 36px 0 4px;
+      }
       .read-actions { display: flex; gap: 12px; padding: 22px 0 10px; flex-wrap: wrap; }
       .ghost-btn {
         background: none; border: 1px solid var(--line); color: var(--ink);
@@ -213,21 +273,21 @@
         padding: 30px 28px 26px; margin-top: 18px;
       }
       .editor-paper .e-date {
-        font-family: var(--serif); letter-spacing: 0.14em; text-transform: uppercase;
-        color: var(--accent); font-size: 14px;
+        font-family: var(--sans); font-weight: 600; letter-spacing: 0.22em;
+        color: var(--accent); font-size: 12px;
       }
       #ed-title {
         width: 100%; border: none; background: transparent; outline: none;
-        font-family: var(--serif); font-weight: 500; font-size: 32px; color: var(--ink);
+        font-family: var(--title); font-weight: 400; font-size: 32px; color: var(--ink);
         padding: 12px 0 6px;
       }
       #ed-title::placeholder { color: var(--ink-2); opacity: 0.7; }
       #ed-body {
         width: 100%; border: none; background: transparent; outline: none; resize: vertical;
-        font-family: var(--serif); font-size: 20px; line-height: 1.75; color: var(--ink);
+        font-family: var(--body-serif); font-size: 19px; line-height: 1.85; color: var(--ink-body);
         min-height: 300px; padding: 8px 0;
       }
-      #ed-body::placeholder { color: var(--ink-2); opacity: 0.7; font-style: italic; }
+      #ed-body::placeholder { color: var(--ink-2); opacity: 0.7; }
       .mood-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 4px; }
       .mood-chip {
         border: 1px solid var(--line); background: transparent; color: var(--ink-2);
@@ -248,14 +308,14 @@
       .tool-btn:hover { color: var(--accent); }
       .tool-btn svg { width: 17px; height: 17px; }
       .tool-btn.rec { color: #a4553f; }
-      .save-state { margin-left: auto; font-size: 12px; color: var(--ink-2); letter-spacing: 0.1em; font-style: italic; font-family: var(--serif); font-size: 15px; }
+      .save-state { margin-left: auto; color: var(--ink-2); letter-spacing: 0.06em; font-family: var(--body-serif); font-size: 14.5px; }
       #ed-preview-img { width: 100%; height: auto; border-radius: 4px; margin-top: 14px; display: none; }
       .ed-actions { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
-      .hint-line { font-size: 13px; color: var(--ink-2); margin-top: 14px; font-family: var(--serif); font-style: italic; font-size: 16px; }
+      .hint-line { color: var(--ink-2); margin-top: 14px; font-family: var(--body-serif); font-size: 15px; line-height: 1.8; }
 
       /* ---------- Memories ---------- */
       .cal-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 30px; }
-      .cal-head h3 { font-family: var(--serif); font-weight: 500; font-size: 26px; margin: 0; }
+      .cal-head h3 { font-family: var(--title); font-weight: 400; font-size: 26px; margin: 0; }
       .cal-nav { display: flex; gap: 4px; }
       .cal-nav button {
         background: none; border: 1px solid var(--line); border-radius: 50%;
@@ -281,23 +341,23 @@
       .photo-strip figure { margin: 0; cursor: pointer; }
       .photo-strip img { width: 100%; height: 170px; object-fit: cover; border-radius: 4px; display: block; }
       .photo-strip figcaption {
-        font-family: var(--serif); font-style: italic; color: var(--ink-2);
-        font-size: 15px; margin-top: 7px;
+        font-family: var(--body-serif); color: var(--ink-2);
+        font-size: 14.5px; margin-top: 7px;
       }
       .summary-block {
         background: var(--bg-2); border-radius: 6px; padding: 24px 26px; margin-top: 10px;
       }
-      .summary-block p { font-family: var(--serif); font-size: 19px; line-height: 1.7; margin: 0 0 10px; }
+      .summary-block p { font-family: var(--body-serif); font-size: 17.5px; line-height: 1.85; color: var(--ink-body); margin: 0 0 10px; }
       .summary-block p:last-child { margin-bottom: 0; }
       .summary-block .from { font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); font-family: var(--sans); }
 
       /* ---------- AI ---------- */
       .ai-intro { padding: 30px 0 6px; }
-      .ai-intro h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 9vw, 52px); margin: 0; line-height: 1.1; }
-      .ai-intro p { color: var(--ink-2); font-family: var(--serif); font-style: italic; font-size: 19px; margin: 12px 0 0; }
+      .ai-intro h1 { font-family: var(--title); font-weight: 400; font-size: clamp(38px, 9vw, 52px); margin: 0; line-height: 1.1; }
+      .ai-intro p { color: var(--ink-2); font-family: var(--body-serif); font-size: 17px; line-height: 1.8; margin: 12px 0 0; }
       .chat { padding: 18px 0 8px; display: flex; flex-direction: column; gap: 20px; }
       .msg { max-width: 88%; font-size: 16.5px; line-height: 1.65; }
-      .msg.ai { align-self: flex-start; font-family: var(--serif); font-size: 19px; }
+      .msg.ai { align-self: flex-start; font-family: var(--body-serif); font-size: 17.5px; line-height: 1.85; color: var(--ink-body); }
       .msg.ai .who { display: block; font-family: var(--sans); font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
       .msg.me {
         align-self: flex-end; background: var(--bg-2); border-radius: 14px 14px 4px 14px;
@@ -326,7 +386,7 @@
 
       /* ---------- Settings / MCP ---------- */
       .set-head { padding: 30px 0 4px; }
-      .set-head h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 9vw, 52px); margin: 0; }
+      .set-head h1 { font-family: var(--title); font-weight: 400; font-size: clamp(38px, 9vw, 52px); margin: 0; }
       .set-group { padding: 26px 0; border-bottom: 1px solid var(--line); }
       .set-group:last-child { border-bottom: none; }
       .set-group h3 {
@@ -334,7 +394,7 @@
         color: var(--ink-2); margin: 0 0 16px; font-weight: 400;
       }
       .set-row { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 9px 0; }
-      .set-row .k { font-family: var(--serif); font-size: 19px; }
+      .set-row .k { font-family: var(--title); font-size: 18px; }
       .set-row .v { color: var(--ink-2); font-size: 14px; text-align: right; }
       .endpoint {
         font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13.5px;
@@ -348,7 +408,7 @@
       .status-line { display: flex; align-items: center; gap: 9px; font-size: 14px; color: var(--ink-2); margin-top: 12px; }
       .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
       .token-card { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; margin-top: 12px; }
-      .token-card .t-name { font-family: var(--serif); font-size: 19px; }
+      .token-card .t-name { font-family: var(--title); font-size: 18px; }
       .token-card .t-meta { font-size: 12.5px; color: var(--ink-2); margin-top: 3px; letter-spacing: 0.04em; }
       .token-card .t-val {
         font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; margin-top: 10px;
@@ -370,8 +430,8 @@
         border-radius: 999px; padding: 9px 18px; font-family: inherit; font-size: 15px; color: var(--ink); outline: none;
       }
       .new-token-row input:focus { border-color: var(--accent); }
-      .tools-list { font-family: var(--serif); font-size: 18px; line-height: 2; color: var(--ink); }
-      .tools-list span { color: var(--ink-2); font-size: 15px; }
+      .tools-list { font-family: var(--body-serif); font-size: 16.5px; line-height: 2; color: var(--ink); }
+      .tools-list span { color: var(--ink-2); font-size: 14.5px; }
 
       /* ---------- Bottom nav ---------- */
       .tabbar {
@@ -411,7 +471,7 @@
   <body>
 
     <!-- Splash -->
-    <div id="splash" role="button" aria-label="进入奶油日记" title="点一下进入">
+    <div id="splash" role="button" aria-label="Enter Crème Journal" title="点一下进入">
       <svg class="mark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
         <path d="M46.5 12.5c-6.5 1.8-9.8 5-11 10.2" />
         <path d="M32 24c-4.4-3.4-10-4.7-17-4v30c7-.7 12.6.6 17 4 4.4-3.4 10-4.7 17-4V20c-7-.7-12.6.6-17 4Z" />
@@ -425,13 +485,22 @@
 
     <div class="shell">
       <header class="topbar">
-        <div class="date" id="today-label">2026年12月5日</div>
+        <div class="brandmark" aria-label="Crème Journal">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+            <path d="M46.5 12.5c-6.5 1.8-9.8 5-11 10.2" />
+            <path d="M32 24c-4.4-3.4-10-4.7-17-4v30c7-.7 12.6.6 17 4 4.4-3.4 10-4.7 17-4V20c-7-.7-12.6.6-17 4Z" />
+            <path d="M32 24v30" />
+          </svg>
+          <span class="bm-en">Crème Journal</span>
+        </div>
         <button class="avatar" id="avatar-btn" aria-label="个人资料与设置">J</button>
       </header>
 
       <!-- ============ JOURNAL ============ -->
       <section class="view" id="view-journal">
         <div class="hero">
+          <div class="stamp" aria-hidden="true"><span>Crème<br />Journal</span></div>
+          <div class="hero-date"><span id="today-label">2026年12月6日</span><span class="hero-dow" id="today-dow">星期六</span></div>
           <h1>Dear Diary.</h1>
           <p class="daily" id="daily-line"></p>
           <div class="rule"></div>
@@ -453,11 +522,12 @@
       <section class="view" id="view-read">
         <button class="back-link" data-back>← &nbsp;日记</button>
         <div class="read-head">
-          <div class="e-date" id="read-date"></div>
+          <div class="folio-head"><span class="fh-brand">Crème Journal</span><span id="read-date"></span></div>
           <h1 id="read-title"></h1>
-          <div class="meta" id="read-meta" style="display:flex;gap:16px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-2);align-items:center;flex-wrap:wrap;"></div>
+          <div class="meta" id="read-meta" style="display:flex;gap:16px;font-family:var(--sans);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--ink-2);align-items:center;flex-wrap:wrap;"></div>
         </div>
         <div class="read-body" id="read-body"></div>
+        <div class="folio" id="read-folio"></div>
         <div class="read-actions">
           <button class="ghost-btn" id="read-edit">编辑</button>
           <button class="ghost-btn danger" id="read-delete">删除</button>
@@ -541,9 +611,12 @@
       <!-- ============ AI ============ -->
       <section class="view" id="view-ai">
         <div class="ai-intro">
-          <h1>你的 AI</h1>
-          <p>它只读你允许的部分，写下的东西都会署名。</p>
+          <h1>AI 日记</h1>
+          <p>它有自己的一本，写下的东西都署它的名；你的本子，它只读你允许的部分。</p>
         </div>
+        <div class="section-label">AI 的本子</div>
+        <div id="ai-book"></div>
+        <div class="section-label">问问它</div>
         <div class="quick-row">
           <button class="quick-chip" data-ask="总结我这一周">总结这一周</button>
           <button class="quick-chip" data-ask="找找写雨的日记">关于雨的日记</button>
@@ -570,10 +643,10 @@
         <div class="set-group">
           <h3>MCP 服务器 · Streamable HTTP</h3>
           <div class="endpoint">
-            <span>https://mcp.creme-journal.app/mcp</span>
+            <span>https://diary-mcp-b66e7.containers.snapdeploy.app/mcp</span>
             <button id="copy-endpoint">复制</button>
           </div>
-          <div class="status-line"><span class="status-dot"></span><span>地址已预留——服务器部署上线后，任何 MCP 客户端都能用下面的令牌连进来。</span></div>
+          <div class="status-line"><span class="status-dot"></span><span>服务器已上线（v2.1）——任何 MCP 客户端都能用下面的令牌连进来。免费计划会休眠，第一下打开可能要等一分钟左右醒来。</span></div>
 
           <div class="section-label" style="margin-top:28px;">访问令牌</div>
           <div id="token-list"></div>
@@ -584,12 +657,14 @@
 
           <div class="section-label" style="margin-top:28px;">服务器提供的工具</div>
           <div class="tools-list">
-            list_entries <span>· 读日记，最新在前</span><br />
+            list_entries <span>· 读你的日记，最新在前</span><br />
             get_entry <span>· 完整打开一篇</span><br />
             search_entries <span>· 搜标题、正文和心情</span><br />
             create_entry <span>· 写一篇新日记，永远署名 AI</span><br />
             update_entry <span>· 修改一篇日记</span><br />
-            delete_entry <span>· 删除一篇——会先征求你同意</span>
+            delete_entry <span>· 删除一篇——会先征求你同意</span><br />
+            list_ai_journal_entries <span>· 读 AI 自己的日记本</span><br />
+            create_ai_journal_entry <span>· AI 写进自己的本子，只进 AI 本子</span>
           </div>
         </div>
 
@@ -615,7 +690,7 @@
         </button>
         <button class="tab" data-view="ai">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3l1.7 4.6L18 9.2l-4.3 1.6L12 15.5l-1.7-4.7L6 9.2l4.3-1.6Z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8Z"/></svg>
-          AI
+          AI 日记
         </button>
         <button class="tab" data-view="settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.06-.4.1-.8.1-1.2Z"/></svg>
@@ -790,6 +865,7 @@
       };
       $("#daily-line").textContent = DAILY[new Date().getDay()];
       $("#today-label").textContent = fmtDate(todayISO()).label;
+      $("#today-dow").textContent = fmtDate(todayISO()).dow;
 
       /* ---------------- Reading view ---------------- */
       function openEntry(id) {
@@ -803,6 +879,9 @@
           "<span>" + esc(e.mood) + "</span>" +
           (e.author === "ai" ? '<span class="ai-badge">AI 写的</span>' : "<span>你写的</span>");
         $("#read-body").innerHTML = (e.img ? '<img src="' + e.img + '" alt="" />' : "") + md(e.body);
+        const sorted = entries.filter((x) => !x.draft).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+        const pageNo = sorted.findIndex((x) => x.id === id) + 1;
+        $("#read-folio").textContent = pageNo > 0 ? "— 第 " + pageNo + " 页 —" : "";
         showView("read");
       }
       $$("[data-open-entry]").forEach((el) => el.addEventListener("click", () => openEntry(el.dataset.openEntry)));
@@ -821,6 +900,7 @@
         delArmed = false; delBtn.textContent = "删除";
         renderList($("#journal-search").value);
         renderCalendar();
+        renderAIBook();
         showView("journal");
         toast("日记已删除");
       });
@@ -928,6 +1008,7 @@
         drafts = drafts.filter((d) => d.id !== e.id);
         renderList($("#journal-search").value);
         renderCalendar();
+        renderAIBook();
         renderDrafts();
         showView("journal");
         toast("日记存好了");
@@ -1021,6 +1102,17 @@
       }
 
       /* ---------------- AI ---------------- */
+      function renderAIBook() {
+        const box = $("#ai-book");
+        if (!box) return;
+        box.innerHTML = "";
+        const mine = entries.filter((e) => !e.draft && e.author === "ai").sort((a, b) => (a.date < b.date ? 1 : -1));
+        if (!mine.length) {
+          box.innerHTML = '<p class="empty-note" style="padding:12px 0 4px;">它的本子还是空的。</p>';
+          return;
+        }
+        mine.forEach((e) => box.appendChild(entryCard(e)));
+      }
       const chat = $("#chat");
       function addMsg(who, text, refId, refLabel) {
         const d = document.createElement("div");
@@ -1056,7 +1148,8 @@
           entries.unshift(e);
           renderList($("#journal-search").value);
           renderCalendar();
-          return { text: "好了——我给今天写了一篇小感想，放进你的日记里了。照例，署的是我的名。", ref: e.id, refLabel: "读这篇感想" };
+          renderAIBook();
+          return { text: "好了——我给今天写了一篇小感想，放进我自己的本子里了，署的是我的名。", ref: e.id, refLabel: "读这篇感想" };
         }
         if (q.includes("猫") || q.includes("窗") || q.includes("cat") || q.includes("window")) {
           const e = entries.find((x) => x.id === "e2");
@@ -1077,12 +1170,10 @@
         inp.value = "";
       });
       $$("[data-ask]").forEach((b) => b.addEventListener("click", () => askAI(b.dataset.ask)));
-      addMsg("ai", "晚上好。你允许我看的日记我都读了——目前五篇，其中一篇是我写的。问我某一天、某种心情，或者某个词，我帮你找出来。");
+      addMsg("ai", "晚上好。你允许我看的日记我都读了，我自己那本里也有一篇了。问我某一天、某种心情，或者某个词，我帮你找出来。");
 
       /* ---------------- Settings / MCP tokens ---------------- */
-      let tokens = [
-        { name: "Claude", created: "2026年11月29日", perms: { read: true, write: true, del: false }, value: "cj_live_9f2ka71hd03mzq58" }
-      ];
+      let tokens = [];
       function renderTokens() {
         const box = $("#token-list");
         box.innerHTML = "";
@@ -1124,7 +1215,7 @@
         toast("已给 " + name + " 创建令牌");
       });
       $("#copy-endpoint").addEventListener("click", () => {
-        const url = "https://mcp.creme-journal.app/mcp";
+        const url = "https://diary-mcp-b66e7.containers.snapdeploy.app/mcp";
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(url).then(() => toast("地址已复制"), () => toast(url));
         } else toast(url);
@@ -1134,6 +1225,7 @@
       renderList("");
       renderCalendar();
       renderOnThisDay();
+      renderAIBook();
       renderTokens();
       showView("journal");
     </script>
